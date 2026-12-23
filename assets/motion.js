@@ -263,7 +263,7 @@
     batch(".grid-3 .card", { y: 60 }, 0.14);
     batch(".contact-card", { y: 60 }, 0.16);
     batch(".contact-card form > *", { y: 26 }, 0.08);
-    batch("footer .footer span", { y: 20 }, 0.12);
+    batch("footer .sf-grid > div", { y: 30 }, 0.1);
 
     // photos beside copy: curtain reveal + settling zoom
     $(".philosophy-photo,.about-photo").forEach(function (box) {
