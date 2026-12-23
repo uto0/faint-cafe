@@ -118,11 +118,11 @@
     var curtain = d.querySelector(".curtain");
     $('a[href]').forEach(function (a) {
       var href = a.getAttribute("href");
-      if (!href || href.charAt(0) === "#" || /^(https?:|mailto:|tel:)/i.test(href) || a.target === "_blank" || !/\.html?(#.*)?$/i.test(href)) return;
+      if (!href || href.charAt(0) === "#" || /^(https?:|mailto:|tel:)/i.test(href) || a.target === "_blank" || !/^\/(?!\/)/.test(href)) return;
       a.addEventListener("click", function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
-        var here = location.pathname.split("/").pop() || "index.html";
-        if (href.split("#")[0] === here) { e.preventDefault(); lenis.scrollTo(0, { duration: 1.4 }); return; }
+        var norm = function (p) { p = p.split("#")[0].replace(/\.html?$/i, "").replace(/\/index$/, "/"); if (p.length > 1) p = p.replace(/\/$/, ""); return p || "/"; };
+        if (norm(href) === norm(location.pathname)) { e.preventDefault(); lenis.scrollTo(0, { duration: 1.4 }); return; }
         e.preventDefault();
         if (!curtain) { location.href = href; return; }
         try { sessionStorage.setItem("faintNav", "1"); } catch (x) {}
