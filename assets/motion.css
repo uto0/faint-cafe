@@ -122,3 +122,5 @@ html:not(.js-motion) .hscroll-track{width:auto;overflow-x:auto}
 }
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .display .word,.page-hero h1 .word{display:inline-block;white-space:nowrap}
+
+.contact-card p a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}.contact-card p a:hover{color:#fff}
